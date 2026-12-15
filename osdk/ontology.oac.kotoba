@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2829
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.specialpurposemachineryplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2829")
+  (:iri-base "https://itonami.cloud/ns/special-purpose-machinery-plant-operations#")
+
+  (class :special-purpose-machinery-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:special-purpose-machinery-plant-operations/DomainGovernedArtifact])
+    (:primary-key :special-purpose-machinery-plant-operations/entityId)
+    (:required [:special-purpose-machinery-plant-operations/entityId :special-purpose-machinery-plant-operations/productType :special-purpose-machinery-plant-operations/registrationAccuracy :special-purpose-machinery-plant-operations/quantity :special-purpose-machinery-plant-operations/defectRate :special-purpose-machinery-plant-operations/batchOpenedAt :special-purpose-machinery-plant-operations/batchClosedAt])
+    (:invariant "A production batch cannot be closed while any unresolved safety concern flag is linked to it.")
+    (:meaning "governor"))
+
+  (class :special-purpose-machinery-plant-operations/FabricationEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:special-purpose-machinery-plant-operations/DomainGovernedArtifact])
+    (:primary-key :special-purpose-machinery-plant-operations/entityId)
+    (:required [:special-purpose-machinery-plant-operations/entityId :special-purpose-machinery-plant-operations/equipmentName :special-purpose-machinery-plant-operations/equipmentCategory :special-purpose-machinery-plant-operations/lastMaintenanceAt :special-purpose-machinery-plant-operations/operationalStatus :special-purpose-machinery-plant-operations/isCalibrated])
+    (:invariant "Fabrication equipment must have a completed maintenance schedule within the last 90 days before it can be used in production.")
+    (:meaning "coordinator"))
+
+  (class :special-purpose-machinery-plant-operations/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:special-purpose-machinery-plant-operations/DomainGovernedArtifact])
+    (:primary-key :special-purpose-machinery-plant-operations/entityId)
+    (:required [:special-purpose-machinery-plant-operations/entityId :special-purpose-machinery-plant-operations/scheduledDate :special-purpose-machinery-plant-operations/maintenanceType :special-purpose-machinery-plant-operations/estimatedDurationMinutes :special-purpose-machinery-plant-operations/isCompleted :special-purpose-machinery-plant-operations/completedAt])
+    (:invariant "Safety concerns with severity level 'critical' must be escalated to the plant operations governor within 1 hour of flagging.")
+    (:meaning "escalator"))
+
+  (class :special-purpose-machinery-plant-operations/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:special-purpose-machinery-plant-operations/DomainGovernedArtifact])
+    (:primary-key :special-purpose-machinery-plant-operations/entityId)
+    (:required [:special-purpose-machinery-plant-operations/entityId :special-purpose-machinery-plant-operations/concernDescription :special-purpose-machinery-plant-operations/severityLevel :special-purpose-machinery-plant-operations/flaggedAt :special-purpose-machinery-plant-operations/isResolved :special-purpose-machinery-plant-operations/resolvedAt])
+    (:invariant "An outbound shipment cannot be dispatched unless all linked production batches have a defect rate below the configured threshold.")
+    (:meaning "compliance-checker"))
+
+  (class :special-purpose-machinery-plant-operations/OutboundShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:special-purpose-machinery-plant-operations/DomainGovernedArtifact])
+    (:primary-key :special-purpose-machinery-plant-operations/entityId)
+    (:required [:special-purpose-machinery-plant-operations/entityId :special-purpose-machinery-plant-operations/destinationRegion :special-purpose-machinery-plant-operations/shippingMethod :special-purpose-machinery-plant-operations/totalWeightKg :special-purpose-machinery-plant-operations/shippedAt :special-purpose-machinery-plant-operations/isDelivered])
+    (:invariant "Audit ledger entries are append-only and immutable; no existing entry may be modified or deleted after creation.")
+    (:meaning "integrity-guard"))
+
+  (class :special-purpose-machinery-plant-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:special-purpose-machinery-plant-operations/DomainGovernedArtifact])
+    (:primary-key :special-purpose-machinery-plant-operations/entityId)
+    (:required [:special-purpose-machinery-plant-operations/entityId :special-purpose-machinery-plant-operations/eventType :special-purpose-machinery-plant-operations/actorIdentity :special-purpose-machinery-plant-operations/occurredAt :special-purpose-machinery-plant-operations/payloadHash :special-purpose-machinery-plant-operations/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit ledger entry recording a governance or operational event."))
+
+  (relation :special-purpose-machinery-plant-operations/producesBatch
+    (:from :special-purpose-machinery-plant-operations/FabricationEquipment)
+    (:to :special-purpose-machinery-plant-operations/ProductionBatch)
+    (:foreign-key :special-purpose-machinery-plant-operations/entityId))
+
+  (relation :special-purpose-machinery-plant-operations/requiresMaintenance
+    (:from :special-purpose-machinery-plant-operations/FabricationEquipment)
+    (:to :special-purpose-machinery-plant-operations/MaintenanceSchedule)
+    (:foreign-key :special-purpose-machinery-plant-operations/entityId))
+
+  (relation :special-purpose-machinery-plant-operations/flagsConcern
+    (:from :special-purpose-machinery-plant-operations/ProductionBatch)
+    (:to :special-purpose-machinery-plant-operations/SafetyConcernFlag)
+    (:foreign-key :special-purpose-machinery-plant-operations/entityId))
+
+  (relation :special-purpose-machinery-plant-operations/shipsBatch
+    (:from :special-purpose-machinery-plant-operations/ProductionBatch)
+    (:to :special-purpose-machinery-plant-operations/OutboundShipment)
+    (:foreign-key :special-purpose-machinery-plant-operations/entityId))
+
+  (relation :special-purpose-machinery-plant-operations/recordsLedgerEntry
+    (:from :special-purpose-machinery-plant-operations/SafetyConcernFlag)
+    (:to :special-purpose-machinery-plant-operations/AuditLedgerEntry)
+    (:foreign-key :special-purpose-machinery-plant-operations/entityId))
+
+  (action :special-purpose-machinery-plant-operations/open-production-batch
+    (:target :special-purpose-machinery-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new production batch with initial product type and quantity parameters."))
+
+  (action :special-purpose-machinery-plant-operations/schedule-equipment-maintenance
+    (:target :special-purpose-machinery-plant-operations/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new maintenance schedule entry for a piece of fabrication equipment."))
+
+  (action :special-purpose-machinery-plant-operations/flag-safety-concern
+    (:target :special-purpose-machinery-plant-operations/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a new safety concern with severity level and description."))
+
+  (action :special-purpose-machinery-plant-operations/dispatch-outbound-shipment
+    (:target :special-purpose-machinery-plant-operations/OutboundShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and dispatches an outbound shipment for a completed production batch."))
+
+  (action :special-purpose-machinery-plant-operations/append-audit-ledger-entry
+    (:target :special-purpose-machinery-plant-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the append-only audit ledger."))
+
+)
