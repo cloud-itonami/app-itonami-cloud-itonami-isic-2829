@@ -1,0 +1,156 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-2829
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic2829.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2829")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 24)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2915)
+    (:md/sha256 "c3dc60677d981842865e5b85b0533a1d91460f9c056d07524dfccb5d2d76848a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 696)
+    (:md/sha256 "097e99166b6c01d5ab06e33a8c70589fb494369604c408c59336ca6e31ed3b34"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 903)
+    (:md/sha256 "69e1dda9087bc3050c3603d57dd55f66adab39fe8f6bd95bf909228fca2eb285"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1341)
+    (:md/sha256 "db1a20a38bd4c06c2d91cffd35f24039696910f839dee4c382bc47ac71d9ecda"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "PUBLICATION.md")
+    (:md/role :doc)
+    (:md/bytes 1609)
+    (:md/sha256 "c5e47759d4275d26c01db795add1a2b83639236d43e01ec80804e58ef7c6398f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7213)
+    (:md/sha256 "aee5569f393c36fa998d8881870db8d9eccc25ccd908c2e64e044626e7cb2c32"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1193)
+    (:md/sha256 "d01e394b0ebe5993dac9caeb9b22ccc9e08ee5b151738ff6a948ef3118216280"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "bom/BOM-v1.md")
+    (:md/role :doc)
+    (:md/bytes 13964)
+    (:md/sha256 "792707e23d584a53765fc37ce0148cde41165cd8dbf47f4387f7fb9182792ebc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "cad-spec/hat-schematic-spec-v1.md")
+    (:md/role :spec)
+    (:md/bytes 18794)
+    (:md/sha256 "d684abb619401b2757b1dfb6878fad1165766cbd96867e024bf7bf9c57fe01b9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "cad-spec/mechanical-spec-v1.md")
+    (:md/role :spec)
+    (:md/bytes 8901)
+    (:md/sha256 "b8327bfc49926f3c083ae60fbe43e00dc890d429c739e8fcbc2d3f7a48e17248"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "cad-spec/urban-mining-cell-cad-v1.md")
+    (:md/role :spec)
+    (:md/bytes 2616)
+    (:md/sha256 "0e45dafb645c4ab4550985e1659d199d02f2e1edfdec6fab96f6ae07431b1607"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "clj/README.md")
+    (:md/role :readme)
+    (:md/bytes 3931)
+    (:md/sha256 "71ceea556f460949361670bcb07662aeea5dfda72cb95c52ceab3d6922dca460"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 11952)
+    (:md/sha256 "ed3a333b6d6dd71e6cba5c9a9c62d9a5f56c4000fc01d9a5a9136f0c3e3e29dd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/assembly-manual-v1.md")
+    (:md/role :doc)
+    (:md/bytes 12502)
+    (:md/sha256 "44b501ddc6e06e9b58852df94b0a5103456e2c5a6f0bf1c1c8142f512ebe0b9a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 5140)
+    (:md/sha256 "d15627e696860748a3f53691c51212fb146e6cdc72920c6b39b5c1213b792614"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1314)
+    (:md/sha256 "136fdf7a270dcd6b142108b2f7782717cec007b1177de8d190214e47d963f380"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "docs/urban-mining-automation-v1.md")
+    (:md/role :doc)
+    (:md/bytes 3992)
+    (:md/sha256 "84e1c4ceaa0bee447376e8bb132ceb17f896cec874124351c8f6a90b0d7e6cd6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "docs/urban-mining-business-model-v1.md")
+    (:md/role :doc)
+    (:md/bytes 2359)
+    (:md/sha256 "946c3468b949b09bd6196e0ca03cd550bcfdb0f33033b919075cfc42e24863ea"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "firmware/README.md")
+    (:md/role :readme)
+    (:md/bytes 1066)
+    (:md/sha256 "1d7b8f7c4b4684e76be9c0bde6380796ae35f2f90919c791df765b03494709b7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "hermes/profiles/physai-isic-2829/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 6586)
+    (:md/sha256 "c81a1c72b75ae6a733d4e25f7350ebdec5d33c42042e68fd9914e656d6000dc0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "marketing/amazon-listing.md")
+    (:md/role :doc)
+    (:md/bytes 6764)
+    (:md/sha256 "c5bfe3c0ebabeed59e71b89c7658df44861c13a37f67ef5202885d9feb16eedd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "marketing/crowdfunding-copy.md")
+    (:md/role :doc)
+    (:md/bytes 10444)
+    (:md/sha256 "7eafbfbbf269f25eff5bdec7e7da0f62d257b724599a80154382f61b50fdbfd0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "marketing/website-ia.md")
+    (:md/role :doc)
+    (:md/bytes 8622)
+    (:md/sha256 "817606788c3b7bba479632c612862b97716fac85a0872df8b728e0bd49000498"))
+
+)

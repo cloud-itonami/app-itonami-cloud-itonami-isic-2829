@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic2829SchemeEntry } from './Isic2829SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OutboundShipment {
+export namespace Isic2829Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'destinationRegion'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'shippedAt'
-    | 'shippingMethod'
-    | 'totalWeightKg'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly shippedBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2829SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace OutboundShipment {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationRegion'
-     */
-    readonly destinationRegion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace OutboundShipment {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly shippedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShippingMethod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shippingMethod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'RootCid'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace OutboundShipment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OutboundShipment, OutboundShipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2829Receipt, Isic2829Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutboundShipment.Props = keyof OutboundShipment.Props,
-  > = $Osdk.Instance<OutboundShipment, OPTIONS, K>;
+    K extends keyof Isic2829Receipt.Props = keyof Isic2829Receipt.Props,
+  > = $Osdk.Instance<Isic2829Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OutboundShipment.Props = keyof OutboundShipment.Props,
+    K extends keyof Isic2829Receipt.Props = keyof Isic2829Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OutboundShipment extends $ObjectTypeDefinition {
+export interface Isic2829Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OutboundShipment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2829Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OutboundShipment.ObjectSet;
-    props: OutboundShipment.Props;
-    linksType: OutboundShipment.Links;
-    strictProps: OutboundShipment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OutboundShipment';
-    description: 'An outbound shipment of finished special-purpose machinery products.';
-    displayName: 'Outbound Shipment';
+    objectSet: Isic2829Receipt.ObjectSet;
+    props: Isic2829Receipt.Props;
+    linksType: Isic2829Receipt.Links;
+    strictProps: Isic2829Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2829Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2829.';
+    displayName: 'ISIC-2829 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shippedBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2829SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationRegion'
-       */
-      destinationRegion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippedAt'
+       *   display name: 'ReceiptId'
        */
-      shippedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippingMethod'
+       *   display name: 'RepositoryAnchorId'
        */
-      shippingMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'RootCid'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface OutboundShipment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OutboundShipment';
+    rid: 'ri.Isic2829Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OutboundShipment = {
+export const Isic2829Receipt = {
   type: 'object',
-  apiName: 'OutboundShipment',
+  apiName: 'Isic2829Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OutboundShipment',
+    rid: 'ri.Isic2829Receipt',
   },
-} satisfies OutboundShipment & { internalDoNotUseMetadata: { rid: string } } as OutboundShipment;
+} satisfies Isic2829Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2829Receipt;
